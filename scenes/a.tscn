@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://doyb5a8btx31j"]
+
+[ext_resource type="PackedScene" uid="uid://j3ylo3bve8lr" path="res://scenes/time_display_scene.tscn" id="1_nq7hy"]
+[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="2_qp2br"]
+[ext_resource type="Script" uid="uid://1crsfryf6imk" path="res://scenes/spin_box.gd" id="3_rgtxq"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_53njj"]
+
+[node name="TimeDisplayModule" unique_id=180365747 instance=ExtResource("1_nq7hy")]
+
+[node name="DayLabel" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/DayDigitMargin" parent_id_path=PackedInt32Array(1606182741) index="0" unique_id=1564752474]
+size_flags_horizontal = 4
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/DayDigitMargin" parent_id_path=PackedInt32Array(1606182741) index="1" unique_id=1790186738 node_paths=PackedStringArray("_label")]
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 4.0
+alignment = 1
+script = ExtResource("3_rgtxq")
+_label = NodePath("../DayLabel")
+
+[node name="HourDigitMargin" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer" parent_id_path=PackedInt32Array(337206307) index="2" unique_id=918219877]
+size_flags_horizontal = 6
+
+[node name="SpinBoxHour" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/HourDigitMargin" index="1" unique_id=1090388664 node_paths=PackedStringArray("_label")]
+propagate_maximum_size = true
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_qp2br")
+max_value = 23.0
+alignment = 1
+update_on_text_changed = true
+script = ExtResource("3_rgtxq")
+_label = NodePath("../HourLabel")
+
+[node name="MinuteDigitMargin" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer" parent_id_path=PackedInt32Array(337206307) index="4" unique_id=1241418916]
+size_flags_horizontal = 6
+
+[node name="MinuteLabel" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/MinuteDigitMargin" index="0" unique_id=282787987]
+visible = false
+text = "59"
+
+[node name="SpinBoxHour" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/MinuteDigitMargin" index="1" unique_id=1463510435]
+propagate_maximum_size = true
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_qp2br")
+max_value = 24.0
+alignment = 1
+update_on_text_changed = true
+script = ExtResource("3_rgtxq")
+
+[node name="SecDigitMargin" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer" parent_id_path=PackedInt32Array(337206307) index="6" unique_id=665976011]
+size_flags_horizontal = 6
+
+[node name="SecondLabel" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin" index="0" unique_id=1129099109]
+visible = false
+text = "59"
+
+[node name="SpinBoxHour" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin" index="1" unique_id=762090360]
+propagate_maximum_size = true
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_qp2br")
+max_value = 59.0
+alignment = 1
+update_on_text_changed = true
+script = ExtResource("3_rgtxq")
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin" index="2" unique_id=656726654]
+layout_mode = 2
+
+[node name="StartButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/LeftButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 21805375) index="0" unique_id=290008950]
+button_group = SubResource("ButtonGroup_53njj")
+
+[node name="PauseButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/MiddleButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 562763526) index="0" unique_id=1253618975]
+button_group = SubResource("ButtonGroup_53njj")
+
+[node name="StopButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/RightButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 1190545881) index="0" unique_id=492567974]
+button_group = SubResource("ButtonGroup_53njj")
+
+[editable path="MarginContainer/VBoxContainer/FramedLabel"]
+[editable path="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster"]

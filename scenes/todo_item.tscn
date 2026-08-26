@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://b5ianpgrtkydm"]
+
+[ext_resource type="Script" uid="uid://dej2tlh3u8dun" path="res://scenes/todo_item.gd" id="1_ncumb"]
+[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_o0qi0"]
+
+[node name="TodoItem" type="Control" unique_id=242070113]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+script = ExtResource("1_ncumb")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1387962326]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer" unique_id=2089462885]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="CheckBox" type="CheckBox" parent="MarginContainer/HBox" unique_id=158885150]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(15, 0)
+offset_transform_scale = Vector2(2, 2)
+theme = ExtResource("1_o0qi0")
+
+[node name="TextEdit" type="TextEdit" parent="MarginContainer/HBox" unique_id=362578197]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("1_o0qi0")
+placeholder_text = "New Task..."
+wrap_mode = 1
+scroll_fit_content_height = true
+caret_blink = true
+caret_multiple = false
+
+[node name="DeletionButtonHbox" type="HBoxContainer" parent="MarginContainer" unique_id=2015223425]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 0
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/DeletionButtonHbox" unique_id=830908414]
+visible = false
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme = ExtResource("1_o0qi0")
+theme_type_variation = &"TickButton_Green_"
+
+[node name="CrossButton" type="Button" parent="MarginContainer/DeletionButtonHbox" unique_id=1073108717]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme = ExtResource("1_o0qi0")
+theme_type_variation = &"CrossButton"

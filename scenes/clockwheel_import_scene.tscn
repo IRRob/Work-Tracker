@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://psm233nkpujs"]
+
+[ext_resource type="Script" uid="uid://detft2vmxgsgb" path="res://scripts/clockwheel.gd" id="1_xhs4x"]
+[ext_resource type="PackedScene" uid="uid://bjixsierl07cv" path="res://Assets/model/s_m_clock_wheel_right.glb" id="2_vj7sf"]
+[ext_resource type="PackedScene" uid="uid://ucimo58tpibt" path="res://Assets/model/s_m_clock_wheel_left.glb" id="3_kdhst"]
+
+[node name="Clockwheel" type="Node3D" unique_id=1407137805]
+script = ExtResource("1_xhs4x")
+second_r = true
+
+[node name="s_m_clock_wheel_right" parent="." unique_id=604875180 instance=ExtResource("2_vj7sf")]
+visible = false
+
+[node name="s_m_clock_wheel_left" parent="." unique_id=602504123 instance=ExtResource("3_kdhst")]
+visible = false

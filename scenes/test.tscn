@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bmadvbnmxn313"]
+
+[ext_resource type="Script" uid="uid://66s1wmtsy3t6" path="res://scripts/Classes/TimerLogic.gd" id="1_iyx0m"]
+[ext_resource type="Script" uid="uid://2upmblagy00" path="res://scripts/Classes/ReminderLogic.gd" id="2_74lek"]
+[ext_resource type="ButtonGroup" uid="uid://bcn6nlvu6dwi8" path="res://scripts/ReminderSelection.tres" id="3_j5jx5"]
+[ext_resource type="PackedScene" uid="uid://c78mkx4bysh4y" path="res://scenes/clockwheel_usable_scene.tscn" id="4_74lek"]
+
+[node name="Root" type="Control" unique_id=1970105628]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iyx0m")
+
+[node name="SecondsTimer" type="Timer" parent="." unique_id=479719065]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=699220351]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1773446470]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Top_StartButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=161434561]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start"
+
+[node name="Top_EndButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1607290053]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "End"
+
+[node name="Top_PauseButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=504367275]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pause"
+
+[node name="ReminderLogic" type="Node" parent="VBoxContainer/HBoxContainer" unique_id=1714473564]
+script = ExtResource("2_74lek")
+
+[node name="ReminderTimer" type="Timer" parent="VBoxContainer/HBoxContainer/ReminderLogic" unique_id=1540508701]
+
+[node name="UnsetReminderVBox" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/ReminderLogic" unique_id=482647986]
+offset_top = 92.0
+offset_right = 1152.0
+offset_bottom = 193.0
+
+[node name="RemindMeInLabel" type="Label" parent="VBoxContainer/HBoxContainer/ReminderLogic/UnsetReminderVBox" unique_id=1254915816]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Reming 
+me in: "
+vertical_alignment = 1
+
+[node name="ReminderSpinBox" type="SpinBox" parent="VBoxContainer/HBoxContainer/ReminderLogic/UnsetReminderVBox" unique_id=388217568]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 999.0
+rounded = true
+alignment = 1
+
+[node name="InactiveReminderVbox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/ReminderLogic/UnsetReminderVBox" unique_id=457685724]
+layout_mode = 2
+
+[node name="CheckBoxSec" type="CheckBox" parent="VBoxContainer/HBoxContainer/ReminderLogic/UnsetReminderVBox/InactiveReminderVbox" unique_id=874889283]
+layout_mode = 2
+button_group = ExtResource("3_j5jx5")
+text = "Seconds"
+
+[node name="CheckBoxMin" type="CheckBox" parent="VBoxContainer/HBoxContainer/ReminderLogic/UnsetReminderVBox/InactiveReminderVbox" unique_id=402722338]
+layout_mode = 2
+button_pressed = true
+button_group = ExtResource("3_j5jx5")
+text = "Minutes"
+
+[node name="CheckBoxHr" type="CheckBox" parent="VBoxContainer/HBoxContainer/ReminderLogic/UnsetReminderVBox/InactiveReminderVbox" unique_id=1390385782]
+layout_mode = 2
+button_group = ExtResource("3_j5jx5")
+text = "Hours"
+
+[node name="StartReminderButton" type="Button" parent="VBoxContainer/HBoxContainer/ReminderLogic/UnsetReminderVBox" unique_id=1207905454]
+layout_mode = 2
+text = "Start Timer"
+
+[node name="SetReminderVBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/ReminderLogic" unique_id=1680384382]
+visible = false
+offset_top = 92.0
+offset_right = 1152.0
+offset_bottom = 193.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ReminderTimeRemainingLabel" type="Label" parent="VBoxContainer/HBoxContainer/ReminderLogic/SetReminderVBox" unique_id=463299898]
+layout_mode = 2
+text = "REMINDER TIME REMAINING"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/ReminderLogic/SetReminderVBox" unique_id=27789739]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RemainingTime" type="LineEdit" parent="VBoxContainer/HBoxContainer/ReminderLogic/SetReminderVBox/HBoxContainer" unique_id=1687950924]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+placeholder_text = "ASDFDDSDFDSADFDS"
+alignment = 1
+editable = false
+virtual_keyboard_enabled = false
+
+[node name="PauseReminderButton" type="Button" parent="VBoxContainer/HBoxContainer/ReminderLogic/SetReminderVBox/HBoxContainer" unique_id=1792035257]
+layout_mode = 2
+text = "PAUSE"
+
+[node name="StopReminderButton" type="Button" parent="VBoxContainer/HBoxContainer/ReminderLogic/SetReminderVBox/HBoxContainer" unique_id=811675440]
+layout_mode = 2
+text = "STOP"
+
+[node name="ElapsedLabel" type="Label" parent="VBoxContainer" unique_id=1326107182]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=982718116]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=250219363]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 219.0
+offset_right = 302.0
+offset_bottom = 345.0
+
+[node name="SubViewport" parent="." unique_id=461723411 instance=ExtResource("4_74lek")]
+
+[node name="s_m_clock_wheel_right" parent="SubViewport/Clockwheel" parent_id_path=PackedInt32Array(461723411, 1407137805) index="0" unique_id=604875180]
+visible = true
+
+[editable path="SubViewport"]
+[editable path="SubViewport/Clockwheel"]
+[editable path="SubViewport/Clockwheel/s_m_clock_wheel_right"]

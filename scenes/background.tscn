@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cowk2d2j55l46"]
+
+[ext_resource type="Texture2D" uid="uid://cxlkqssjqctlf" path="res://Assets/UI/SideBorder.png" id="1_y0upk"]
+[ext_resource type="Texture2D" uid="uid://c0si5hk444bn5" path="res://Assets/UI/top_bottom.png" id="2_jougr"]
+
+[sub_resource type="Gradient" id="Gradient_8x4ig"]
+interpolation_mode = 2
+colors = PackedColorArray(0.45364925, 0.37613, 0.28726643, 1, 1, 0.91764706, 0.7647059, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0f8ty"]
+gradient = SubResource("Gradient_8x4ig")
+height = 75
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.025, -1.745)
+
+[node name="Background" type="Panel" unique_id=2041526477]
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1592666406]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_0f8ty")
+expand_mode = 2
+
+[node name="LeftBorder" type="TextureRect" parent="." unique_id=967853909]
+modulate = Color(0.77254903, 0.77254903, 0.77254903, 1)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -32.5
+offset_right = 5.0
+offset_bottom = 32.5
+grow_vertical = 2
+texture = ExtResource("1_y0upk")
+flip_h = true
+
+[node name="RightBorder" type="TextureRect" parent="." unique_id=1780178395]
+modulate = Color(0.77254903, 0.77254903, 0.77254903, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -32.5
+offset_bottom = 32.5
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("1_y0upk")
+
+[node name="BottomBorder" type="TextureRect" parent="." unique_id=1881267811]
+modulate = Color(0.77254903, 0.77254903, 0.77254903, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_jougr")
+
+[node name="TopBorder" type="TextureRect" parent="." unique_id=610440191]
+modulate = Color(0.77254903, 0.77254903, 0.77254903, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 5.0
+grow_horizontal = 2
+texture = ExtResource("2_jougr")
+flip_v = true

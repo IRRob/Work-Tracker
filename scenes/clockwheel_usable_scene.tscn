@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c78mkx4bysh4y"]
+
+[ext_resource type="PackedScene" uid="uid://psm233nkpujs" path="res://scenes/clockwheel_import_scene.tscn" id="1_tyffc"]
+
+[node name="SubViewport" type="SubViewport" unique_id=461723411]
+transparent_bg = true
+msaa_2d = 3
+msaa_3d = 3
+screen_space_aa = 2
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1033212798]
+transform = Transform3D(-0.8660254, -0.43301275, 0.24999999, 0.4957614, -0.6786747, 0.5418684, -0.06496726, 0.59321207, 0.80242056, 0, 1.469161, 5.0916824)
+light_color = Color(0.9767707, 0.9564273, 0.9517949, 1)
+shadow_enabled = true
+
+[node name="Clockwheel" parent="." unique_id=1407137805 instance=ExtResource("1_tyffc")]
+
+[node name="Clockwheel2" parent="." unique_id=280348618 instance=ExtResource("1_tyffc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79874885, 0, 0)
+second_r = false
+second_l = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=72059227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38082814, 0, 2.314208)
+projection = 1
+size = 1.7294669

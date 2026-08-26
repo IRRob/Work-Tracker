@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dxtxblubc0t7v"]
+
+[ext_resource type="Texture2D" uid="uid://cw47nhgl1dwba" path="res://Assets/UI/UiCozyFree.png" id="1_qm018"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x1p35"]
+texture = ExtResource("1_qm018")
+region_rect = Rect2(100, 183, 60, 60)
+
+[node name="CustomPanel" type="Panel" unique_id=1858198747]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_x1p35")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1593839352]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_qm018")
+region_rect = Rect2(165, 118, 45, 47)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 7

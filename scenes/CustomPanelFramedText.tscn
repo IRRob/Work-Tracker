@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bjlpgg874fk08"]
+
+[ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/custom_panel.tscn" id="1_b0yrx"]
+[ext_resource type="PackedScene" uid="uid://cygqgnglyhxo7" path="res://scenes/framed_label.tscn" id="2_mofkc"]
+[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="3_cxucd"]
+
+[node name="CustomPanel" unique_id=1858198747 instance=ExtResource("1_b0yrx")]
+custom_minimum_size = Vector2(0, 75)
+anchors_preset = 10
+anchor_bottom = 0.0
+grow_vertical = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect" parent_id_path=PackedInt32Array(1593839352) index="0" unique_id=1196116063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer" index="0" unique_id=377845200]
+layout_mode = 2
+
+[node name="FramedLabel" parent="NinePatchRect/MarginContainer/VBoxContainer" index="0" unique_id=1913869885 instance=ExtResource("2_mofkc")]
+layout_mode = 2
+size_flags_vertical = 3
+_text = "SESSION TIME"
+frame_colour = Color(0.948816, 0.8473725, 0.84229386, 1)
+
+[node name="Label" parent="NinePatchRect/MarginContainer/VBoxContainer/FramedLabel" index="1" unique_id=203720016]
+theme = ExtResource("3_cxucd")
+theme_override_colors/font_color = Color(0.64705884, 0.6, 0.5372549, 1)
+theme_override_colors/font_shadow_color = Color(0.27395758, 0.27395758, 0.27395758, 0.21000001)
+theme_override_font_sizes/font_size = 25
+
+[editable path="NinePatchRect/MarginContainer/VBoxContainer/FramedLabel"]

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cygqgnglyhxo7"]
+
+[ext_resource type="Script" uid="uid://bx03hhicvir12" path="res://framed_label.gd" id="1_q2bhf"]
+[ext_resource type="Texture2D" uid="uid://cferldbyon0ec" path="res://Assets/UI/TRIM.png" id="2_d00vl"]
+
+[node name="FramedLabel" type="HBoxContainer" unique_id=1913869885]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q2bhf")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=680039244]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+texture = ExtResource("2_d00vl")
+
+[node name="Label" type="Label" parent="." unique_id=203720016]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "PLACEHOLDER TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=878525215]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+texture = ExtResource("2_d00vl")

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c7p64gbpx773q"]
+
+[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_0aoqu"]
+[ext_resource type="ButtonGroup" uid="uid://cap5b1vudlev4" path="res://Assets/TripleButtonGroup.tres" id="2_u3xl1"]
+
+[node name="TripleButtonClusterAspectContainer" type="AspectRatioContainer" unique_id=841207184]
+anchors_preset = -1
+anchor_right = 0.216
+anchor_bottom = 0.116000004
+offset_right = 0.16799927
+offset_bottom = -0.16799927
+
+[node name="TBCHbox" type="HBoxContainer" parent="." unique_id=1898481327]
+layout_mode = 2
+
+[node name="LeftButton" type="MarginContainer" parent="TBCHbox" unique_id=1541105562]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TBCHbox/LeftButton" unique_id=21805375]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="TBCHbox/LeftButton/AspectRatioContainer" unique_id=290008950]
+layout_mode = 2
+theme = ExtResource("1_0aoqu")
+theme_type_variation = &"StartButton"
+toggle_mode = true
+button_group = ExtResource("2_u3xl1")
+
+[node name="MiddleButton" type="MarginContainer" parent="TBCHbox" unique_id=545581904]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TBCHbox/MiddleButton" unique_id=562763526]
+layout_mode = 2
+
+[node name="PauseButton" type="Button" parent="TBCHbox/MiddleButton/AspectRatioContainer" unique_id=1253618975]
+layout_mode = 2
+theme = ExtResource("1_0aoqu")
+theme_type_variation = &"PauseButton"
+toggle_mode = true
+button_group = ExtResource("2_u3xl1")
+
+[node name="RightButton" type="MarginContainer" parent="TBCHbox" unique_id=1020275950]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TBCHbox/RightButton" unique_id=1190545881]
+layout_mode = 2
+
+[node name="StopButton" type="Button" parent="TBCHbox/RightButton/AspectRatioContainer" unique_id=492567974]
+layout_mode = 2
+theme = ExtResource("1_0aoqu")
+theme_type_variation = &"StopButton"
+toggle_mode = true
+button_group = ExtResource("2_u3xl1")
