@@ -9,20 +9,19 @@ class_name TodoItem
 @onready var cross_button: Button = $MarginContainer/DeletionButtonHbox/CrossButton
 
 
-
 signal completed(item_instance : TodoItem)
 signal not_completed(item_instance : TodoItem)
 signal deleted(item_instance : TodoItem)
 
-var is_complete := false
-var text_entered := false
+var is_complete  := false
+var text_entered := false ## Used to determine whether a new TodoItem can be created
 
-var _resource : TodoItemData
+var _resource := TodoItemResource.new()
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	_resource = TodoItemData.new()
+	add_to_group("save")
 	
 	check_box.connect("toggled", _checkbox_ticked)
 	text_edit.connect("text_changed", _text_entered)
@@ -92,6 +91,7 @@ func _show_cross() -> void:
 	if not self == get_parent()._initial: # Prevent default initial entry being removed
 		deletion_button_hbox.visible = true
 
+
 func _hide_cross() -> void:
 	deletion_button_hbox.visible = false
 	confirm_button.visible = false
@@ -110,9 +110,15 @@ func _remove_todo_item() -> void:
 
 
 func _update_resource(removing_completion : bool) -> void:
+	_resource.UID = str(ResourceUID.create_id())
 	_resource.is_complete = is_complete
 	_resource.text = text_edit.text
 	_resource.completion_time = _resource.get_time()
 		
 	if removing_completion:
 		_resource.completion_time = ""
+
+
+## Why have I dont it like this? Should probably fix...
+func save_data():
+	_update_resource(false)

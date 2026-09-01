@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="TodoItemData" format=3 uid="uid://bxmkd8vgpa24y"]
-
-[ext_resource type="Script" uid="uid://cvsemx8u2wx00" path="res://scripts/Classes/TodoDataClass.gd" id="1_oxdrc"]
-
-[resource]
-script = ExtResource("1_oxdrc")
-metadata/_custom_type_script = "uid://cvsemx8u2wx00"

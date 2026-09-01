@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5ianpgrtkydm"]
 
-[ext_resource type="Script" uid="uid://dej2tlh3u8dun" path="res://scenes/todo_item.gd" id="1_ncumb"]
+[ext_resource type="Script" uid="uid://dej2tlh3u8dun" path="res://scripts/todo_item.gd" id="1_ncumb"]
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_o0qi0"]
 
 [node name="TodoItem" type="Control" unique_id=242070113]
@@ -43,6 +43,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme = ExtResource("1_o0qi0")
+text = "Add save to disk functionality"
 placeholder_text = "New Task..."
 wrap_mode = 1
 scroll_fit_content_height = true
@@ -50,6 +51,7 @@ caret_blink = true
 caret_multiple = false
 
 [node name="DeletionButtonHbox" type="HBoxContainer" parent="MarginContainer" unique_id=2015223425]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0

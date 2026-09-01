@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://bvtt8m37clg7s"]
 
 [ext_resource type="PackedScene" uid="uid://j3ylo3bve8lr" path="res://scenes/time_display_scene.tscn" id="1_kd4k4"]
+[ext_resource type="Script" uid="uid://iel22nl13iwv" path="res://scripts/Classes/SessionManager.gd" id="1_vdyas"]
 [ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/custom_panel.tscn" id="2_gsn12"]
 [ext_resource type="PackedScene" uid="uid://d2xpq74b8rtum" path="res://scenes/reminder_display_module.tscn" id="2_vdyas"]
 [ext_resource type="PackedScene" uid="uid://b7bxbq0j7ceeo" path="res://scenes/TODO-JOURNAL_HSplit.tscn" id="3_fbcfo"]
 
-[node name="Control" type="Control" unique_id=645553018]
+[node name="SessionContainer" type="Control" unique_id=645553018 node_paths=PackedStringArray("todo_notes")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vdyas")
+todo_notes = NodePath("VBoxContainer/CustomPanel/Todo-Notes")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1257753871]
 layout_mode = 1
@@ -31,7 +34,13 @@ layout_mode = 2
 clip_contents = true
 layout_mode = 2
 
-[node name="HSplitContainer" parent="VBoxContainer/CustomPanel" unique_id=1614843846 instance=ExtResource("3_fbcfo")]
+[node name="Todo-Notes" parent="VBoxContainer/CustomPanel" unique_id=1614843846 instance=ExtResource("3_fbcfo")]
 layout_mode = 0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="Button" type="Button" parent="." unique_id=1345865006]
+layout_mode = 0
+offset_right = 488.0
+offset_bottom = 158.0
+text = "SAVE"

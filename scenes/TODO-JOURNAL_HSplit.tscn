@@ -2,9 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_erfkb"]
 [ext_resource type="PackedScene" uid="uid://bjlpgg874fk08" path="res://scenes/CustomPanelFramedText.tscn" id="2_r0fx3"]
-[ext_resource type="Script" uid="uid://ckairrsxjo3qe" path="res://scenes/to_do_item_vbox.gd" id="3_432yd"]
+[ext_resource type="Script" uid="uid://ckairrsxjo3qe" path="res://scripts/todo_item_manager.gd" id="3_432yd"]
 
-[node name="HSplitContainer" type="HSplitContainer" unique_id=1614843846]
+[node name="UserDataNode" type="HSplitContainer" unique_id=1614843846]
 clip_contents = true
 offset_right = 1152.0
 offset_bottom = 390.0
@@ -62,24 +62,24 @@ offset_transform_position = Vector2(0, 20)
 theme = ExtResource("1_erfkb")
 theme_type_variation = &"AddButton"
 
-[node name="NotesVbox" type="VBoxContainer" parent="." unique_id=1607581562]
+[node name="NotesManager" type="VBoxContainer" parent="." unique_id=1607581562]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CustomPanel" parent="NotesVbox" unique_id=1031799672 instance=ExtResource("2_r0fx3")]
+[node name="CustomPanel" parent="NotesManager" unique_id=1031799672 instance=ExtResource("2_r0fx3")]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_vertical = 1
 
-[node name="NinePatchRect" parent="NotesVbox/CustomPanel" index="0" unique_id=1593839352]
+[node name="NinePatchRect" parent="NotesManager/CustomPanel" index="0" unique_id=1593839352]
 clip_contents = false
 offset_bottom = 0.0
 
-[node name="FramedLabel" parent="NotesVbox/CustomPanel/NinePatchRect/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1031799672, 377845200) index="0" unique_id=1913869885]
+[node name="FramedLabel" parent="NotesManager/CustomPanel/NinePatchRect/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1031799672, 377845200) index="0" unique_id=1913869885]
 _text = "NOTES"
 
-[node name="MarginContainer" type="MarginContainer" parent="NotesVbox" unique_id=715499020]
+[node name="MarginContainer" type="MarginContainer" parent="NotesManager" unique_id=715499020]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 10
@@ -87,14 +87,14 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="TextEdit" type="TextEdit" parent="NotesVbox/MarginContainer" unique_id=151312802]
+[node name="TextEdit" type="TextEdit" parent="NotesManager/MarginContainer" unique_id=151312802]
 layout_mode = 2
 size_flags_vertical = 3
-text = "New note..."
+placeholder_text = "New note..."
 wrap_mode = 1
 scroll_fit_content_height = true
 
 [editable path="TODOVbox/CustomPanel"]
 [editable path="TODOVbox/CustomPanel/NinePatchRect/MarginContainer/VBoxContainer/FramedLabel"]
-[editable path="NotesVbox/CustomPanel"]
-[editable path="NotesVbox/CustomPanel/NinePatchRect/MarginContainer/VBoxContainer/FramedLabel"]
+[editable path="NotesManager/CustomPanel"]
+[editable path="NotesManager/CustomPanel/NinePatchRect/MarginContainer/VBoxContainer/FramedLabel"]

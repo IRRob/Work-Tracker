@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://66s1wmtsy3t6" path="res://scripts/Classes/TimerLogic.gd" id="1_iyx0m"]
 [ext_resource type="Script" uid="uid://2upmblagy00" path="res://scripts/Classes/ReminderLogic.gd" id="2_74lek"]
-[ext_resource type="ButtonGroup" uid="uid://bcn6nlvu6dwi8" path="res://scripts/ReminderSelection.tres" id="3_j5jx5"]
+[ext_resource type="ButtonGroup" uid="uid://bcn6nlvu6dwi8" path="res://scripts/ReminderSelectionButtonGroup.tres" id="3_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://c78mkx4bysh4y" path="res://scenes/clockwheel_usable_scene.tscn" id="4_74lek"]
 
 [node name="Root" type="Control" unique_id=1970105628]

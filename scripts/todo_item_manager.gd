@@ -7,14 +7,15 @@ const TODO_ITEM = preload("uid://b5ianpgrtkydm")
 
 
 var all_todo_items := []
-var complete_todo_items   := []
-var incomplete_todo_items := []
+#var complete_todo_items   := []
+#var incomplete_todo_items := []
 
 var _initial : Control
 var most_recent_item : Control
 
 
 func _ready() -> void:
+	add_to_group("save_manager")
 	new_item_button.connect("pressed", _add_new_item)
 	
 	if all_todo_items.is_empty():

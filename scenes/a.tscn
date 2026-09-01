@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://j3ylo3bve8lr" path="res://scenes/time_display_scene.tscn" id="1_nq7hy"]
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="2_qp2br"]
-[ext_resource type="Script" uid="uid://1crsfryf6imk" path="res://scenes/spin_box.gd" id="3_rgtxq"]
+[ext_resource type="Script" uid="uid://1crsfryf6imk" path="res://scripts/spin_box.gd" id="3_rgtxq"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_53njj"]
 
