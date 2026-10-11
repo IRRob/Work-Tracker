@@ -4,6 +4,7 @@ class_name SessionDataResource
 var uid := ""
 var creation_date := ""
 var creation_time := ""
+var duration := ""
 var title := ""
 
 var todo_items := []
@@ -15,6 +16,7 @@ func to_dict() -> Dictionary:
 		"Title" : title,
 		"Creation data" : creation_date,
 		"Creation time" : creation_time,
+		"Session Duration" : duration,
 		"Todo Items" : todo_items,
 		"Notes" : notes
 	}

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bx7oa6tt3jqdv"]
+
+[ext_resource type="PackedScene" uid="uid://cicglj0muigpk" path="res://scenes/TripleButtonClusterReusable.tscn" id="1_7ea4k"]
+[ext_resource type="Script" uid="uid://dd5t8xqkxnqbn" path="res://scripts/save_load_cluster.gd" id="2_n11n8"]
+[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="2_ys3rh"]
+
+[node name="SaveLoadCluster" unique_id=841207184 instance=ExtResource("1_7ea4k")]
+script = ExtResource("2_n11n8")
+
+[node name="SaveButton" type="Button" parent="TBCHbox/LeftButton/AspectRatioContainer" parent_id_path=PackedInt32Array(21805375) index="0" unique_id=1663735936]
+layout_mode = 2
+theme = ExtResource("2_ys3rh")
+theme_type_variation = &"SaveButton"
+
+[node name="LoadButton" type="Button" parent="TBCHbox/MiddleButton/AspectRatioContainer" parent_id_path=PackedInt32Array(562763526) index="0" unique_id=1333480937]
+layout_mode = 2
+theme = ExtResource("2_ys3rh")
+theme_type_variation = &"LoadButton"
+
+[node name="RightButton" parent="TBCHbox" parent_id_path=PackedInt32Array(1898481327) index="2" unique_id=1020275950]
+visible = false
+
+[node name="AspectRatioContainer" parent="TBCHbox/RightButton" index="0" unique_id=1190545881]
+visible = false

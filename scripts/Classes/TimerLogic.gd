@@ -27,16 +27,19 @@ var timer_stopped := false
 var elapsed_seconds := 0
 var elapsed_minutes := 0
 var elapsed_hours   := 0
-var elapsed_days     := 0
+var elapsed_days    := 0
 
 var total_seconds := 0
 var total_minutes := 0
 var total_hours   := 0
 var total_days    := 0
 
+var duration := ""
+
 var string_output = ""
 
 func _ready() -> void:
+	add_to_group("session_timer")
 	if not ENABLED:
 		queue_free()
 	
@@ -73,6 +76,7 @@ func _zero_time() -> void:
 func _stop_timer(is_toggled : bool) -> void:
 	if is_toggled:
 		seconds_timer.stop()
+		get_elapsed_time()
 		_zero_time()
 
 
@@ -90,14 +94,7 @@ func _update() -> void:
 
 
 func _update_seconds_minutes():
-	#Globals.emit_signal("second_r_changed")
-#	if elapsed_seconds % 10 == 0:
-		#Globals.emit_signal("second_l_changed")
 
-	#if elapsed_seconds % 60 == 0:
-		#await get_tree().create_timer(0.5).timeout
-		#Globals.emit_signal("second_l_loop", 5, 1.2)
-		
 	if elapsed_seconds >= 60:
 		elapsed_seconds = 0
 		elapsed_minutes += 1
@@ -112,20 +109,19 @@ func _update_seconds_minutes():
 		elapsed_hours = 0
 		elapsed_days += 1
 		#Globals.emit_signal("day_changed")
-	
-	Globals.session_elapsed_time = [elapsed_seconds, elapsed_minutes, 
-		elapsed_hours, elapsed_days, current_date]
-
+		
+	get_elapsed_time()
 	_update_time_display()
 
 
 func _update_time_display() -> void:
-			
 	second_counter.text = str(int(elapsed_seconds)).pad_zeros(2) 
 	minute_counter.text = str(int(elapsed_minutes)).pad_zeros(2)
 	hour_counter.text   = str(elapsed_hours).pad_zeros(2)
 	day_counter.text    = str(elapsed_days).pad_zeros(2)
 
-
-
+func get_elapsed_time():
+	duration = str(str(elapsed_days).pad_zeros(2), ":", str(elapsed_hours).pad_zeros(2), ":",
+	str(elapsed_minutes).pad_zeros(2), ":", str(elapsed_seconds).pad_zeros(2))
 	
+	Globals.active_session_manager._resource.duration = duration ## DO THIS WITH EVERYTHING??????

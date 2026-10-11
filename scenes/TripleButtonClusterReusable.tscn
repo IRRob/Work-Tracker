@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cicglj0muigpk"]
+
+[node name="TripleButtonClusterAspectContainer" type="AspectRatioContainer" unique_id=841207184]
+anchors_preset = -1
+anchor_right = 0.216
+anchor_bottom = 0.116000004
+offset_right = 0.16799927
+offset_bottom = -0.16799927
+
+[node name="TBCHbox" type="HBoxContainer" parent="." unique_id=1898481327]
+layout_mode = 2
+
+[node name="LeftButton" type="MarginContainer" parent="TBCHbox" unique_id=1541105562]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TBCHbox/LeftButton" unique_id=21805375]
+layout_mode = 2
+
+[node name="MiddleButton" type="MarginContainer" parent="TBCHbox" unique_id=545581904]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TBCHbox/MiddleButton" unique_id=562763526]
+layout_mode = 2
+
+[node name="RightButton" type="MarginContainer" parent="TBCHbox" unique_id=1020275950]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TBCHbox/RightButton" unique_id=1190545881]
+layout_mode = 2
