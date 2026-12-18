@@ -1,7 +1,7 @@
 extends Resource
 class_name TodoItemResource
 
-var UID := ""
+var UID := -1
 var creation_time   := ""
 var completion_time := ""
 var is_complete := false
@@ -19,9 +19,9 @@ func get_time() -> String:
 
 func to_dict() -> Dictionary:
 	var dict := {
-		"UID" : str(UID),
+		"UID" : UID,
 		"Creation time" : str(creation_time),
-		"Complete" : str(is_complete),
+		"Complete" : is_complete,
 		"Completion time" : str(completion_time),
 		"Content" : str(text)
 	}

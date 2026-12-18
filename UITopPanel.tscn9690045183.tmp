@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dloxrfdvll5mo"]
+
+[ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/custom_panel.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://dv75nkvpxy202" path="res://scenes/UITripleButton.tscn" id="2_8uh7m"]
+[ext_resource type="PackedScene" uid="uid://bx7oa6tt3jqdv" path="res://scenes/SaveLoadCluster.tscn" id="3_6uqi0"]
+[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="3_ppyta"]
+[ext_resource type="Script" uid="uid://buv6odcgoa1vv" path="res://scripts/session_title_line_edit.gd" id="4_h1m0s"]
+
+[node name="UITopPanel" unique_id=1858198747 instance=ExtResource("1_37kl0")]
+custom_minimum_size = Vector2(0, 40)
+anchors_preset = 10
+anchor_bottom = 0.0
+grow_vertical = 1
+size_flags_vertical = 1
+
+[node name="NinePatchRect" parent="." index="0" unique_id=1593839352]
+offset_bottom = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect" index="0" unique_id=1864145430]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect/MarginContainer" index="0" unique_id=97884086]
+layout_mode = 2
+
+[node name="SaveLoadCluster" parent="NinePatchRect/MarginContainer/HBoxContainer" index="0" unique_id=377050043 instance=ExtResource("3_6uqi0")]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="LineEdit" type="LineEdit" parent="NinePatchRect/MarginContainer/HBoxContainer" index="1" unique_id=702425264]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme = ExtResource("3_ppyta")
+placeholder_text = "Session name..."
+alignment = 1
+script = ExtResource("4_h1m0s")
+
+[node name="TripleButtonClusterAspectContainer" parent="NinePatchRect/MarginContainer/HBoxContainer" index="2" unique_id=841207184 instance=ExtResource("2_8uh7m")]
+layout_mode = 2
+size_flags_horizontal = 10

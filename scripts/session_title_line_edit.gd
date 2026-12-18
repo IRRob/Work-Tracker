@@ -1,16 +1,14 @@
 extends LineEdit
-## stupid and disgusting.
-## Quick link to directly set title whenever lineedit is updated
-## Repeat of code from SaveLoadCluster
 
-var sm : SessionManager
 
 func _ready() -> void:
-	connect("text_changed", _update_title)
+	add_to_group("save")
+	add_to_group("load")
 	await get_tree().create_timer(0.1).timeout
-	sm = get_tree().get_first_node_in_group("session_manager")
+	self.text = str("New session ", Globals.active_session_manager._resource.creation_date)
 
-	text = sm.FILEPATH
-
-func _update_title(_text : String) -> void:
-	sm._resource.title = _text
+func save_data() -> void:
+	Globals.active_session_manager._resource.title = self.text
+	
+func load_data() -> void:
+	self.text = Globals.active_session_manager._loaded_resource.title

@@ -21,7 +21,6 @@ class_name ReminderLogic
 @onready var seconds_timer: Timer = $SecondsTimer
 
 
-
 var set_day    := 0
 var set_hour   := 0
 var set_minute := 0

@@ -29,6 +29,7 @@ second_counter = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Backgrou
 metadata/_custom_type_script = "uid://66s1wmtsy3t6"
 
 [node name="Timer" type="Timer" parent="TimerLogic" unique_id=580883838]
+autostart = true
 
 [node name="CustomPanel" parent="." unique_id=1858198747 instance=ExtResource("3_xb3dd")]
 layout_mode = 2

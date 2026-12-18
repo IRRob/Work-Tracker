@@ -34,12 +34,15 @@ var total_minutes := 0
 var total_hours   := 0
 var total_days    := 0
 
-var duration := ""
+var duration := "00:00:00:00"
 
 var string_output = ""
 
 func _ready() -> void:
 	add_to_group("session_timer")
+	add_to_group("save")
+	if ENABLED:
+		Globals.connect("pause_timer", _pause_timer)
 	if not ENABLED:
 		queue_free()
 	
@@ -84,6 +87,9 @@ func _pause_timer(is_toggled : bool) -> void:
 	if is_toggled and seconds_timer.time_left != 0.00:
 		timer_paused = true
 		seconds_timer.paused = true
+		## Toggles button press. Used when saving calls pause function.
+		if not timer_pause_button.button_pressed:
+			timer_pause_button.button_pressed = true
 
 
 func _update() -> void:
@@ -112,6 +118,8 @@ func _update_seconds_minutes():
 		
 	get_elapsed_time()
 	_update_time_display()
+	
+	
 
 
 func _update_time_display() -> void:
@@ -124,4 +132,6 @@ func get_elapsed_time():
 	duration = str(str(elapsed_days).pad_zeros(2), ":", str(elapsed_hours).pad_zeros(2), ":",
 	str(elapsed_minutes).pad_zeros(2), ":", str(elapsed_seconds).pad_zeros(2))
 	
-	#Globals.active_session_manager._resource.duration = duration ## DO THIS WITH EVERYTHING??????
+func save_data() -> void:
+	print(duration)
+	Globals.active_session_manager._resource.duration = duration

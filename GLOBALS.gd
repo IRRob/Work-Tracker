@@ -17,6 +17,8 @@ var current_version := 0.5
 #signal day_l_changed()
 #signal timer_ended()
 
+signal pause_timer(toggled : bool)
+
 var active_session_manager : SessionManager = null
 func _ready() -> void:
 	await get_tree().create_timer(0.1).timeout

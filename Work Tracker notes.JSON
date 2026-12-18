@@ -1,0 +1,67 @@
+{
+	"Creation date": "2026-12-18",
+	"Creation time": "19:55:20",
+	"Notes": "I can actually use this now for development!!!!!! 😊",
+	"Session duration": "00:00:04:44",
+	"Title": "Work Tracker",
+	"Todo Items": [
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Fix the window so it can be dragged around. Add the window borders again? Or do custom implemention?",
+			"Creation time": "19:55:20",
+			"UID": 1210277739
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Fix countdown timer scroll icons and make sure they actually visually update when writing the number. They do on the backend but theres no feedback until you start timer.",
+			"Creation time": "19:56:42",
+			"UID": 631585571
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Button depression for min, max, close",
+			"Creation time": "19:57:31",
+			"UID": 1676913801
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Some kind of settings menu :(",
+			"Creation time": "19:57:57",
+			"UID": 383846007
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "increase margins between todo items by a couple pixels",
+			"Creation time": "19:58:30",
+			"UID": 3666023706
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "sounds",
+			"Creation time": "19:58:53",
+			"UID": 399849778
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Option for continuing time after loading file",
+			"Creation time": "19:59:03",
+			"UID": 3253246137
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Add completion time/date to todo items",
+			"Creation time": "19:59:45",
+			"UID": 205255531
+		}
+	],
+	"UID": 7071675825535318911,
+	"Version": "WTv0.5"
+}
