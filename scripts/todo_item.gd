@@ -127,9 +127,12 @@ func _update_resource(removing_completion : bool) -> void:
 
 	_resource.UID = UID
 	_resource.is_complete = is_complete
-	_resource.text = text_edit.text
 	_resource.completion_time = _resource.get_time()
 	
+	## Only save the item if there it actually has content
+	if text_entered:
+		_resource.text = text_edit.text
+		
 ## It's been about 4 months since I worked on this so I don't know what this is for.
 ## I think its for marking a previously complete item as incomplete, therefore
 ## removing the completion time :)

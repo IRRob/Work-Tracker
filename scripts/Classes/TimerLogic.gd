@@ -124,4 +124,4 @@ func get_elapsed_time():
 	duration = str(str(elapsed_days).pad_zeros(2), ":", str(elapsed_hours).pad_zeros(2), ":",
 	str(elapsed_minutes).pad_zeros(2), ":", str(elapsed_seconds).pad_zeros(2))
 	
-	Globals.active_session_manager._resource.duration = duration ## DO THIS WITH EVERYTHING??????
+	#Globals.active_session_manager._resource.duration = duration ## DO THIS WITH EVERYTHING??????

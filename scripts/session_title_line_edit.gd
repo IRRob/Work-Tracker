@@ -10,5 +10,7 @@ func _ready() -> void:
 	await get_tree().create_timer(0.1).timeout
 	sm = get_tree().get_first_node_in_group("session_manager")
 
+	text = sm.FILEPATH
+
 func _update_title(_text : String) -> void:
 	sm._resource.title = _text

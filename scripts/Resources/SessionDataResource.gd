@@ -12,9 +12,10 @@ var notes := ""
 
 func to_dict() -> Dictionary:
 	var dict := {
+		"Version" : "WTv.01",
 		"UID" : uid,
 		"Title" : title,
-		"Creation data" : creation_date,
+		"Creation date" : creation_date,
 		"Creation time" : creation_time,
 		"Session Duration" : duration,
 		"Todo Items" : todo_items,

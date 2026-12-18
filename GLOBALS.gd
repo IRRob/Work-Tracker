@@ -4,7 +4,7 @@ var window_rect : Rect2
 var window_size : Vector2
 
 var session_elapsed_time := [] ## Seconds, Minutes, Hours, Days
-
+var current_version := 0.5
 #
 #signal second_r_changed()
 #signal second_l_changed()
@@ -17,7 +17,7 @@ var session_elapsed_time := [] ## Seconds, Minutes, Hours, Days
 #signal day_l_changed()
 #signal timer_ended()
 
-var active_session_manager : SessionManager
+var active_session_manager : SessionManager = null
 func _ready() -> void:
 	await get_tree().create_timer(0.1).timeout
 	active_session_manager = get_tree().get_first_node_in_group("session_manager")
