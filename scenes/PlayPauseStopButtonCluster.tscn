@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c7p64gbpx773q"]
 
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_0aoqu"]
-[ext_resource type="ButtonGroup" uid="uid://cap5b1vudlev4" path="res://Assets/TripleButtonGroup.tres" id="2_u3xl1"]
+[ext_resource type="ButtonGroup" uid="uid://cap5b1vudlev4" path="res://scripts/Resources/TripleButtonGroup.tres" id="2_u3xl1"]
 
 [node name="TripleButtonClusterAspectContainer" type="AspectRatioContainer" unique_id=841207184]
 anchors_preset = -1

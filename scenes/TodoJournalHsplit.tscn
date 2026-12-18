@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_erfkb"]
 [ext_resource type="PackedScene" uid="uid://bjlpgg874fk08" path="res://scenes/CustomPanelFramedText.tscn" id="2_r0fx3"]
 [ext_resource type="Script" uid="uid://ckairrsxjo3qe" path="res://scripts/todo_item_manager.gd" id="3_432yd"]
-[ext_resource type="Script" uid="uid://c1xjav5fcd11i" path="res://scenes/notes_text_edit_script.gd" id="4_1hu0c"]
+[ext_resource type="Script" uid="uid://c1xjav5fcd11i" path="res://scripts/notes_script.gd" id="4_1hu0c"]
 
 [node name="UserDataNode" type="HSplitContainer" unique_id=1614843846]
 clip_contents = true

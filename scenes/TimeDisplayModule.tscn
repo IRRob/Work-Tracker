@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://j3ylo3bve8lr"]
 
-[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_c482h"]
-[ext_resource type="PackedScene" uid="uid://cowk2d2j55l46" path="res://scenes/background.tscn" id="1_i7887"]
-[ext_resource type="Script" uid="uid://66s1wmtsy3t6" path="res://scripts/Classes/TimerLogic.gd" id="2_8x4ig"]
-[ext_resource type="PackedScene" uid="uid://c7p64gbpx773q" path="res://scenes/triple_button_cluster.tscn" id="2_jemjl"]
-[ext_resource type="PackedScene" uid="uid://cygqgnglyhxo7" path="res://scenes/framed_label.tscn" id="3_bmd3b"]
-[ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/custom_panel.tscn" id="3_xb3dd"]
+[ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="1_d1mj2"]
+[ext_resource type="Script" uid="uid://66s1wmtsy3t6" path="res://scripts/Classes/TimerLogic.gd" id="2_rik56"]
+[ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/CustomPanelLarge.tscn" id="3_j33cb"]
+[ext_resource type="PackedScene" uid="uid://cygqgnglyhxo7" path="res://scenes/FramedLabel.tscn" id="4_48j3j"]
+[ext_resource type="PackedScene" uid="uid://cowk2d2j55l46" path="res://scenes/Background.tscn" id="5_w3gep"]
+[ext_resource type="PackedScene" uid="uid://c7p64gbpx773q" path="res://scenes/PlayPauseStopButtonCluster.tscn" id="6_0qq1f"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_xb3dd"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_gd14m"]
 
 [node name="TimeDisplayModule" type="PanelContainer" unique_id=180365747]
 custom_minimum_size = Vector2(25, 75)
@@ -15,10 +15,10 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 95.0
 grow_horizontal = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 
 [node name="TimerLogic" type="Node" parent="." unique_id=956774923 node_paths=PackedStringArray("timer_start_button", "timer_pause_button", "timer_end_button", "day_counter", "hour_counter", "minute_counter", "second_counter")]
-script = ExtResource("2_8x4ig")
+script = ExtResource("2_rik56")
 timer_start_button = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/LeftButton/AspectRatioContainer/StartButton")
 timer_pause_button = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/MiddleButton/AspectRatioContainer/PauseButton")
 timer_end_button = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/RightButton/AspectRatioContainer/StopButton")
@@ -31,7 +31,7 @@ metadata/_custom_type_script = "uid://66s1wmtsy3t6"
 [node name="Timer" type="Timer" parent="TimerLogic" unique_id=580883838]
 autostart = true
 
-[node name="CustomPanel" parent="." unique_id=1858198747 instance=ExtResource("3_xb3dd")]
+[node name="CustomPanel" parent="." unique_id=1858198747 instance=ExtResource("3_j33cb")]
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1246664469]
@@ -44,14 +44,14 @@ theme_override_constants/margin_bottom = 10
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1165509646]
 layout_mode = 2
 
-[node name="FramedLabel" parent="MarginContainer/VBoxContainer" unique_id=675608729 instance=ExtResource("3_bmd3b")]
+[node name="FramedLabel" parent="MarginContainer/VBoxContainer" unique_id=675608729 instance=ExtResource("4_48j3j")]
 layout_mode = 2
 size_flags_vertical = 3
 _text = "SESSION TIME"
 frame_colour = Color(0.948816, 0.8473725, 0.84229386, 1)
 
 [node name="Label" parent="MarginContainer/VBoxContainer/FramedLabel" index="1" unique_id=203720016]
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 theme_override_colors/font_color = Color(0.64705884, 0.6, 0.5372549, 1)
 theme_override_colors/font_shadow_color = Color(0.27395758, 0.27395758, 0.27395758, 0.21000001)
 theme_override_font_sizes/font_size = 25
@@ -59,10 +59,10 @@ theme_override_font_sizes/font_size = 25
 [node name="DisplayHbox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=96607886]
 layout_mode = 2
 
-[node name="Background" parent="MarginContainer/VBoxContainer/DisplayHbox" unique_id=2041526477 instance=ExtResource("1_i7887")]
+[node name="Background" parent="MarginContainer/VBoxContainer/DisplayHbox" unique_id=2041526477 instance=ExtResource("5_w3gep")]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 
 [node name="TimeDisplayMargin" type="MarginContainer" parent="MarginContainer/VBoxContainer/DisplayHbox/Background" unique_id=128296509]
 layout_mode = 1
@@ -85,13 +85,13 @@ size_flags_horizontal = 3
 
 [node name="DayLabel" type="Label" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/DayDigitMargin" unique_id=1564752474]
 layout_mode = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 text = "00"
 horizontal_alignment = 1
 
 [node name="Separator1" type="Label" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer" unique_id=1785746978]
 layout_mode = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 text = ":"
 horizontal_alignment = 1
 
@@ -101,13 +101,13 @@ size_flags_horizontal = 3
 
 [node name="HourLabel" type="Label" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/HourDigitMargin" unique_id=1355157938]
 layout_mode = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 text = "00"
 horizontal_alignment = 1
 
 [node name="Separator2" type="Label" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer" unique_id=1298641137]
 layout_mode = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 text = ":"
 horizontal_alignment = 1
 
@@ -117,13 +117,13 @@ size_flags_horizontal = 3
 
 [node name="MinuteLabel" type="Label" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/MinuteDigitMargin" unique_id=282787987]
 layout_mode = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 text = "00"
 horizontal_alignment = 1
 
 [node name="Separator3" type="Label" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer" unique_id=797605850]
 layout_mode = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 text = ":"
 horizontal_alignment = 1
 
@@ -133,21 +133,21 @@ size_flags_horizontal = 3
 
 [node name="SecondLabel" type="Label" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin" unique_id=1129099109]
 layout_mode = 2
-theme = ExtResource("1_c482h")
+theme = ExtResource("1_d1mj2")
 text = "00"
 horizontal_alignment = 1
 
-[node name="TripleButtonCluster" parent="MarginContainer/VBoxContainer/DisplayHbox" unique_id=785115577 instance=ExtResource("2_jemjl")]
+[node name="TripleButtonCluster" parent="MarginContainer/VBoxContainer/DisplayHbox" unique_id=785115577 instance=ExtResource("6_0qq1f")]
 layout_mode = 2
 
 [node name="StartButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/LeftButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 21805375) index="0" unique_id=290008950]
-button_group = SubResource("ButtonGroup_xb3dd")
+button_group = SubResource("ButtonGroup_gd14m")
 
 [node name="PauseButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/MiddleButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 562763526) index="0" unique_id=1253618975]
-button_group = SubResource("ButtonGroup_xb3dd")
+button_group = SubResource("ButtonGroup_gd14m")
 
 [node name="StopButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/RightButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 1190545881) index="0" unique_id=492567974]
-button_group = SubResource("ButtonGroup_xb3dd")
+button_group = SubResource("ButtonGroup_gd14m")
 
 [editable path="MarginContainer/VBoxContainer/FramedLabel"]
 [editable path="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster"]

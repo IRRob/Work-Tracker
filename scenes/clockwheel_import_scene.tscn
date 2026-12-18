@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://psm233nkpujs"]
+[gd_scene format=3 uid="uid://br0m78enj4tv2"]
 
 [ext_resource type="Script" uid="uid://detft2vmxgsgb" path="res://scripts/clockwheel.gd" id="1_xhs4x"]
 [ext_resource type="PackedScene" uid="uid://bjixsierl07cv" path="res://Assets/model/s_m_clock_wheel_right.glb" id="2_vj7sf"]

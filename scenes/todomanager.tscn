@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dchboj3ir7b2w"]
 
-[ext_resource type="PackedScene" uid="uid://b5ianpgrtkydm" path="res://scenes/todo_item.tscn" id="1_ss6t6"]
+[ext_resource type="PackedScene" uid="uid://b5ianpgrtkydm" path="res://scenes/TodoItem.tscn" id="1_ss6t6"]
 
 [node name="VBoxContainer" type="VBoxContainer" unique_id=50955724]
 offset_right = 1152.0

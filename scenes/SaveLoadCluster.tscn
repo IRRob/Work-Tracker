@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bx7oa6tt3jqdv"]
 
 [ext_resource type="PackedScene" uid="uid://cicglj0muigpk" path="res://scenes/TripleButtonClusterReusable.tscn" id="1_7ea4k"]
-[ext_resource type="Script" uid="uid://dd5t8xqkxnqbn" path="res://scripts/save_load_cluster.gd" id="2_n11n8"]
+[ext_resource type="Script" uid="uid://dd5t8xqkxnqbn" path="res://scripts/save_load_buttons_script.gd" id="2_n11n8"]
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="2_ys3rh"]
 
 [node name="SaveLoadCluster" unique_id=841207184 instance=ExtResource("1_7ea4k")]

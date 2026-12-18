@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://d2xpq74b8rtum"]
 
-[ext_resource type="PackedScene" uid="uid://j3ylo3bve8lr" path="res://scenes/time_display_scene.tscn" id="1_pdtei"]
+[ext_resource type="PackedScene" uid="uid://j3ylo3bve8lr" path="res://scenes/TimeDisplayModule.tscn" id="1_pdtei"]
 [ext_resource type="Script" uid="uid://2upmblagy00" path="res://scripts/Classes/ReminderLogic.gd" id="2_oucpi"]
 [ext_resource type="Script" uid="uid://1crsfryf6imk" path="res://scripts/spin_box.gd" id="3_jkv7i"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_jkv7i"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_54etr"]
 
 [node name="ReminderDisplayModule" unique_id=180365747 instance=ExtResource("1_pdtei")]
+anchors_preset = 10
 
 [node name="TimerLogic" parent="." index="0" unique_id=956774923]
 ENABLED = false
@@ -64,13 +65,13 @@ script = ExtResource("3_jkv7i")
 _label = NodePath("../SecondLabel")
 
 [node name="StartButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/LeftButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 21805375) index="0" unique_id=290008950]
-button_group = SubResource("ButtonGroup_jkv7i")
+button_group = SubResource("ButtonGroup_54etr")
 
 [node name="PauseButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/MiddleButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 562763526) index="0" unique_id=1253618975]
-button_group = SubResource("ButtonGroup_jkv7i")
+button_group = SubResource("ButtonGroup_54etr")
 
 [node name="StopButton" parent="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/RightButton/AspectRatioContainer" parent_id_path=PackedInt32Array(785115577, 1190545881) index="0" unique_id=492567974]
-button_group = SubResource("ButtonGroup_jkv7i")
+button_group = SubResource("ButtonGroup_54etr")
 
 [editable path="MarginContainer/VBoxContainer/FramedLabel"]
 [editable path="MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster"]

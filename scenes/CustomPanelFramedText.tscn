@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bjlpgg874fk08"]
 
-[ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/custom_panel.tscn" id="1_b0yrx"]
-[ext_resource type="PackedScene" uid="uid://cygqgnglyhxo7" path="res://scenes/framed_label.tscn" id="2_mofkc"]
+[ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/CustomPanelLarge.tscn" id="1_b0yrx"]
+[ext_resource type="PackedScene" uid="uid://cygqgnglyhxo7" path="res://scenes/FramedLabel.tscn" id="2_mofkc"]
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="3_cxucd"]
 
 [node name="CustomPanel" unique_id=1858198747 instance=ExtResource("1_b0yrx")]
 custom_minimum_size = Vector2(0, 75)
-anchors_preset = 10
+anchors_preset = 0
 anchor_bottom = 0.0
 grow_vertical = 1
 

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bvtt8m37clg7s"]
+
+[ext_resource type="Script" uid="uid://iel22nl13iwv" path="res://scripts/Classes/SessionManager.gd" id="1_ygjfp"]
+[ext_resource type="PackedScene" uid="uid://dloxrfdvll5mo" path="res://scenes/UITopPanel.tscn" id="2_1wiy7"]
+[ext_resource type="PackedScene" uid="uid://j3ylo3bve8lr" path="res://scenes/TimeDisplayModule.tscn" id="3_u1u68"]
+[ext_resource type="PackedScene" uid="uid://d2xpq74b8rtum" path="res://scenes/ReminderDisplalyModule.tscn" id="4_x537r"]
+[ext_resource type="PackedScene" uid="uid://dxtxblubc0t7v" path="res://scenes/CustomPanelLarge.tscn" id="5_cfq0f"]
+[ext_resource type="PackedScene" uid="uid://b7bxbq0j7ceeo" path="res://scenes/TodoJournalHsplit.tscn" id="6_pjux3"]
+
+[node name="SessionContainer" type="Control" unique_id=645553018]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ygjfp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1257753871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UITopBar" parent="VBoxContainer" unique_id=1858198747 instance=ExtResource("2_1wiy7")]
+layout_mode = 2
+
+[node name="TimeDisplayModule" parent="VBoxContainer" unique_id=180365747 instance=ExtResource("3_u1u68")]
+layout_mode = 2
+
+[node name="ReminderDisplayModule" parent="VBoxContainer" unique_id=188665965 instance=ExtResource("4_x537r")]
+layout_mode = 2
+
+[node name="CustomPanel" parent="VBoxContainer" unique_id=710802367 instance=ExtResource("5_cfq0f")]
+clip_contents = true
+layout_mode = 2
+
+[node name="Todo-Notes" parent="VBoxContainer/CustomPanel" unique_id=1614843846 instance=ExtResource("6_pjux3")]
+layout_mode = 1

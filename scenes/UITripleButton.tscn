@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dv75nkvpxy202"]
 
 [ext_resource type="PackedScene" uid="uid://cicglj0muigpk" path="res://scenes/TripleButtonClusterReusable.tscn" id="1_yvlfi"]
-[ext_resource type="Script" uid="uid://dv1d0w6omeb6g" path="res://scripts/ui_triple_button.gd" id="2_0u8do"]
+[ext_resource type="Script" uid="uid://dv1d0w6omeb6g" path="res://scripts/window_triple_button_script.gd" id="2_0u8do"]
 [ext_resource type="Theme" uid="uid://yksjvqt4rfru" path="res://Assets/Themes/DefaultTheme.tres" id="2_etuug"]
 
 [node name="TripleButtonClusterAspectContainer" unique_id=841207184 instance=ExtResource("1_yvlfi")]

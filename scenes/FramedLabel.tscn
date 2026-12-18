@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cygqgnglyhxo7"]
 
-[ext_resource type="Script" uid="uid://bx03hhicvir12" path="res://framed_label.gd" id="1_q2bhf"]
+[ext_resource type="Script" uid="uid://bx03hhicvir12" path="res://scripts/framed_label_script.gd" id="1_q2bhf"]
 [ext_resource type="Texture2D" uid="uid://cferldbyon0ec" path="res://Assets/UI/TRIM.png" id="2_d00vl"]
 
 [node name="FramedLabel" type="HBoxContainer" unique_id=1913869885]

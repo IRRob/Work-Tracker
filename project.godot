@@ -29,6 +29,17 @@ window/size/borderless=true
 window/stretch/scale_mode="integer"
 window/main_scene="res://scenes/test.tscn"
 
+[file_customization]
+
+folder_colors={
+"res://Assets/": "orange",
+"res://Assets/UI/": "blue",
+"res://scenes/": "green",
+"res://scripts/": "red",
+"res://scripts/Classes/": "yellow",
+"res://scripts/Resources/": "purple"
+}
+
 [input]
 
 quick_save={

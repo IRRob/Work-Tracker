@@ -52,7 +52,6 @@ func _ready() -> void:
 	stop_button.connect( "toggled", _stop_pressed)
 
 
-
 ## Logic performed every second. 
 func _decrement_time() -> void:
 	reminder_seconds_remaining -= 1
