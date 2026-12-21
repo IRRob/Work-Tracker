@@ -1,67 +1,67 @@
 {
-	"Creation date": "2026-12-18",
-	"Creation time": "19:55:20",
-	"Notes": "I can actually use this now for development!!!!!! 😊",
-	"Session duration": "00:00:04:44",
-	"Title": "Work Tracker",
+	"Creation date": "2026-12-21",
+	"Creation time": "12:38:59",
+	"Notes": "I can actually use this now for development!!!!!! 😊\n\n ============FIXED==========\nCustom minimum size for TodoItems is not resizing correctly, Extra large items (eg. item 2) are getting capped at 50px which is the default I have set BUT the dynamic resizer should be adjusting to match contents and it is not.\n-- text_edit.size.y >= self.custom_minimum_size.y: -> will never be true what was I thinking, size.y is clamped to min size so it will never be > than\n\nIt also doesnt like resizing properly when copy-pasting more than 2 lines of text into it?\n\nChanged to \"\t\tself.custom_minimum_size.y = text_edit.size.y\n\" un update_vertical_size/ fized the problem with loading.\n\nNew problem... The notes section should be vscroll because I cant see any of this entry as its off tehpage..\n\nInfact, I cant see the todoitemseither? thats a scroll but seems to have stopped working.\n\n=========FIXED=========",
+	"Session duration": "00:00:47:12",
+	"Title": "Work Tracker, session 1",
 	"Todo Items": [
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Fix the window so it can be dragged around. Add the window borders again? Or do custom implemention?",
-			"Creation time": "19:55:20",
+			"Creation time": "12:39:12",
 			"UID": 1210277739
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Fix countdown timer scroll icons and make sure they actually visually update when writing the number. They do on the backend but theres no feedback until you start timer.",
-			"Creation time": "19:56:42",
+			"Creation time": "12:39:12",
 			"UID": 631585571
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Button depression for min, max, close",
-			"Creation time": "19:57:31",
+			"Creation time": "12:39:12",
 			"UID": 1676913801
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Some kind of settings menu :(",
-			"Creation time": "19:57:57",
+			"Creation time": "12:39:12",
 			"UID": 383846007
 		},
 		{
-			"Complete": false,
+			"Complete": true,
 			"Completion time": "N/A",
 			"Content": "increase margins between todo items by a couple pixels",
-			"Creation time": "19:58:30",
+			"Creation time": "12:39:12",
 			"UID": 3666023706
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "sounds",
-			"Creation time": "19:58:53",
+			"Creation time": "12:39:12",
 			"UID": 399849778
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Option for continuing time after loading file",
-			"Creation time": "19:59:03",
+			"Creation time": "12:39:12",
 			"UID": 3253246137
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Add completion time/date to todo items",
-			"Creation time": "19:59:45",
+			"Creation time": "12:39:12",
 			"UID": 205255531
 		}
 	],
-	"UID": 7071675825535318911,
+	"UID": 5611717491087803120,
 	"Version": "WTv0.5"
 }

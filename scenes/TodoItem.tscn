@@ -42,10 +42,13 @@ theme = ExtResource("1_o0qi0")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 2)
 theme = ExtResource("1_o0qi0")
 placeholder_text = "New Task..."
 wrap_mode = 1
 scroll_fit_content_height = true
+scroll_fit_content_width = true
 caret_blink = true
 caret_multiple = false
 

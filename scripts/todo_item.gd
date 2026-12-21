@@ -8,6 +8,7 @@ class_name TodoItem
 @onready var confirm_button: Button = $MarginContainer/DeletionButtonHbox/ConfirmButton
 @onready var cross_button: Button = $MarginContainer/DeletionButtonHbox/CrossButton
 
+const ORIGINAL_MINIMUM_SIZE_Y = 50.0 ## Minimum vertical size for TodoItem text size
 
 signal created(item_instance : TodoItem) ## This item has been created
 signal completed(item_instance : TodoItem) ## This item has been marked as completed
@@ -40,37 +41,43 @@ func _ready() -> void:
 	text_edit.connect("mouse_entered", _show_cross)
 	$MarginContainer.connect("mouse_exited", _hide_cross)
 	
-	
-	# Ensures correct sizing if entry loaded with text. Timer needed.
+	## Ensures correct sizing if entry loaded with text
 	if not text_edit.text.is_empty():
-		await get_tree().create_timer(0.05).timeout
-		_text_entered()
+		_update_vertical_size()
 	
-	created.emit(self)
+	created.emit(self) ## Hello world
 
-## Called wheenever text is changed in the textedit
+
+## Called whenever text is changed in the textedit
 func _text_entered() -> void:
-	_update_vertical_size()
 	
-	# Resource
-	_resource.text = text_edit.text
-	 
-	# Used to determine whether a new todo_item can be created in TodoItemVbox parent
-	# Checks whether there is text and if the 'text' only contains spaces, tabs, indents, etc and no characters
+	## Used to determine whether a new todo_item can be created in TodoItemVbox parent
+	## Checks whether there is text and if the 'text' only contains spaces, tabs, indents, etc and no characters
 	if text_edit.text.strip_edges().is_empty():
 		text_entered = false
+		_update_vertical_size(true) ## No deferring because there is already no text, so resize immediately
 	else:
 		text_entered = true
+		## Has to be deferred so the resize and text entry arent on teh same frame, 
+		## otherwise it resizes to the same height it already is first!
+		## From size -> resize -> new size(text added) TO size - new size (text added) -> resize
+		## This is only a problem when pasting text larger than the 50px default minimum but it pissed me off!!!
+		call_deferred("_update_vertical_size") 
+	
+	## Item specific resource always kept up-tp-date
+	_resource.text = text_edit.text
+
 
 
 ## Resize to fit text correctly, and allow for dynamic sizing withing the vbox. 
 ## The text edit size is determined by fit_content. This is only for vbox correction.
-func _update_vertical_size() -> void:
-	if text_edit.size.y >= self.custom_minimum_size.y:
-		var new_min = text_edit.size.y
-		self.custom_minimum_size.y = new_min
-		
-	else: self.custom_minimum_size.y = 50
+func _update_vertical_size(set_to_original_minimum := false) -> void:
+	if text_edit.size.y >= ORIGINAL_MINIMUM_SIZE_Y:
+		self.custom_minimum_size.y = text_edit.size.y
+	
+	if set_to_original_minimum:
+		self.custom_minimum_size.y = ORIGINAL_MINIMUM_SIZE_Y
+
 
 
 ## What to do with the text formatting when the checkbox is toggled on / off
@@ -79,19 +86,19 @@ func _checkbox_ticked(checked : bool) -> void:
 		is_complete = true
 		completed.emit(self)
 		
-		# Resource
+		## Resource
 		_update_resource(false)
-		# Font
+		## Font
 		text_edit.add_theme_color_override("font_color", Color.WEB_GREEN)
 	
 	else: ## Not marked as complete
 		is_complete = false
 		not_completed.emit(self)
 		
-		# Resource
+		## Resource
 		_update_resource(true)
 		
-		# default font colour needed because the override changes the actual default?
+		## default font colour needed because the override changes the actual default?
 		text_edit.add_theme_color_override("font_color", 
 		text_edit.get_theme_color("default_font_color"))
 
@@ -141,47 +148,49 @@ func _update_resource(removing_completion : bool) -> void:
 	if removing_completion:
 		_resource.completion_time = ""
 	
-
 	_res_dict = _resource.to_dict() ## Setting of local var, used for saving function
+
 
 
 ## Removes a TodoItem entry from the savable resource by finding its index position in the resource array
 func remove_todo_from_save() -> void:
 	var _global = Globals.active_session_manager._resource.todo_items
 	
-	for v in _global.size():
-		if _global[v].get("UID") == UID:
-			_global.remove_at(v) 
-			break # Needed because _globals.size() changes when entry is removed, otherwise it tries to loop over old length
+	for entry in _global.size():
+		if _global[entry].get("UID") == UID:
+			_global.remove_at(entry) 
+			break ## Needed because _globals.size() changes when entry is removed, otherwise it tries to loop over old length
 			
 			#print("TODO_ITEM: UID found at index ", v, " and removed")
+
 
 
 func save_todo() -> void:
 	var _global = Globals.active_session_manager._resource.todo_items
 	
-	_update_resource(false) # Makes sure all data is up to date just before saving
+	_update_resource(false) ## Makes sure all data is up to date just before saving
 	
 	## If the text has been removed since the last save, get rid of the entry
 	if not text_entered:
 		remove_todo_from_save()
 		
 	## Updates todo items instead of creating a new entry when text is changed
-	# I hate this.
+	## I hate this.
 	if text_entered:
 		var exists := false
-		for v in _global.size():
-			if _global[v].get("UID") == UID:
-				_global[v] = _res_dict
-				
-				#print("TODO_ITEM: UID found at index ", v)
+		for entry in _global.size():
+			if _global[entry].get("UID") == UID:
+				_global[entry] = _res_dict
 				exists = true
-				
+				#print("TODO_ITEM: UID found at index ", v)
+			
 		## If the entry doesnt already exist, create it
 		if not exists:
 			_global.append(_res_dict)
 			#print("TODO_ITEM: No UID matched, entry added")
-	
+
+
+
 ## Called by TodoItem manager, populates relevant fields with info from saved file.
 func create_from_load(_status : bool, _completion_time : String, _content : String, _uid : int) -> void:
 	is_complete = _status
@@ -193,5 +202,8 @@ func create_from_load(_status : bool, _completion_time : String, _content : Stri
 	_update_resource(false) ## I don't think this is needed but it makes me feel good being here
 	
 	if is_complete:
-		_checkbox_ticked(true) ## Box ticking :)
+		_checkbox_ticked(true) ##r Box ticking :)
 		check_box.button_pressed = true
+		
+	await get_tree().create_timer(0.05).timeout ## Very needed. Deferring doesnt work, idk why
+	_update_vertical_size()

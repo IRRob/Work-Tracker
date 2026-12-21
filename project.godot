@@ -25,7 +25,6 @@ gdscript/warnings/unused_signal=0
 
 [display]
 
-window/size/borderless=true
 window/stretch/scale_mode="integer"
 window/main_scene="res://scenes/test.tscn"
 
