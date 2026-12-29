@@ -64,7 +64,7 @@ func open_dir_save() -> void:
 ## Gets the filepath from open_dir_save() and assigns it to the SessionManager, before saving using save_data()
 func _set_dir(dir : String) -> void:
 	sm.FILEPATH = dir
-	print(sm.FILEPATH)
+	prints("SAVE: Filepath: ", sm.FILEPATH)
 	save_data()
 
 

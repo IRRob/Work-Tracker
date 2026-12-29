@@ -69,9 +69,9 @@ func _start_pressed(is_toggled : bool) -> void:
 	## Used to keep continuous timing when pause button used.
 	if seconds_timer.time_left > 0.00: time_left = seconds_timer.time_left
 
-	show_hide_spinboxes(false) # hides spinboxes whilst running
-	_get_times()               # read time from spinboxes
-	convert_time_to_sec(true)  # converts spinbox time to seconds
+	show_hide_spinboxes(false) ## hides spinboxes whilst running
+	_get_times()               ## read time from spinboxes
+	convert_time_to_sec(true)  ## converts spinbox time to seconds
 	
 	if is_toggled:
 		if not paused and reminder_seconds_remaining > 0:

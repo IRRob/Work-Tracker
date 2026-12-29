@@ -23,4 +23,4 @@ var active_session_manager : SessionManager = null
 func _ready() -> void:
 	await get_tree().create_timer(0.1).timeout
 	active_session_manager = get_tree().get_first_node_in_group("session_manager")
-	print(active_session_manager)
+	prints("GLOBALS: Active session manager: ", active_session_manager)

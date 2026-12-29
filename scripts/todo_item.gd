@@ -29,7 +29,7 @@ var _res_dict : Dictionary = {} ## Local access for resource data after to_dict 
 func _ready() -> void:
 	
 	if not has_uid:
-		UID = randi()
+		UID = randi() % 999999 + 100000 ## Arbitrary range for possible values (100000 -> 999999)
 		has_uid = true
 	
 	check_box.connect("toggled", _checkbox_ticked)
