@@ -97,10 +97,26 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_huj65"]
-size = Vector2(10, 10)
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsnn1"]
+atlas = ExtResource("2_hry0s")
+region = Rect2(129, 65, 14, 14)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_qrj4k"]
+size = Vector2(0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huj65"]
+atlas = ExtResource("2_hry0s")
+region = Rect2(145, 64, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrj4k"]
+atlas = ExtResource("2_hry0s")
+region = Rect2(129, 49, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ow4gi"]
+atlas = ExtResource("2_hry0s")
+region = Rect2(145, 49, 14, 14)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_huj65"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ow4gi"]
 
@@ -756,13 +772,25 @@ region_rect = Rect2(161, 97, 14, 14)
 texture = ExtResource("2_hry0s")
 region_rect = Rect2(1, 65, 14, 14)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vdjjc"]
+texture = ExtResource("2_hry0s")
+region_rect = Rect2(17, 65, 14, 14)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vn2vi"]
 texture = ExtResource("2_hry0s")
 region_rect = Rect2(177, 81, 14, 14)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fh2ee"]
+texture = ExtResource("2_hry0s")
+region_rect = Rect2(193, 81, 14, 14)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g1l3k"]
 texture = ExtResource("2_hry0s")
 region_rect = Rect2(33, 65, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_livw8"]
+texture = ExtResource("2_hry0s")
+region_rect = Rect2(49, 65, 14, 14)
 
 [sub_resource type="ImageTexture" id="ImageTexture_4sip2"]
 
@@ -885,15 +913,19 @@ ScrollContainer/colors/scroll_hint_vertical_color = Color(0, 0, 0, 1)
 ScrollContainer/icons/scroll_hint_horizontal = SubResource("DPITexture_7o5yc")
 ScrollContainer/icons/scroll_hint_vertical = SubResource("DPITexture_huj65")
 ScrollContainer/styles/focus = SubResource("StyleBoxFlat_qrj4k")
-SpinBox/icons/down = SubResource("PlaceholderTexture2D_huj65")
+SpinBox/icons/down = SubResource("AtlasTexture_xsnn1")
 SpinBox/icons/down_disabled = SubResource("PlaceholderTexture2D_qrj4k")
-SpinBox/icons/down_hover = SubResource("PlaceholderTexture2D_qrj4k")
-SpinBox/icons/down_pressed = SubResource("PlaceholderTexture2D_qrj4k")
-SpinBox/icons/up = SubResource("PlaceholderTexture2D_qrj4k")
-SpinBox/icons/up_disabled = null
-SpinBox/icons/up_hover = null
-SpinBox/icons/up_pressed = null
-SpinBox/icons/updown = null
+SpinBox/icons/down_hover = SubResource("AtlasTexture_xsnn1")
+SpinBox/icons/down_pressed = SubResource("AtlasTexture_huj65")
+SpinBox/icons/up = SubResource("AtlasTexture_qrj4k")
+SpinBox/icons/up_disabled = SubResource("PlaceholderTexture2D_qrj4k")
+SpinBox/icons/up_hover = SubResource("AtlasTexture_qrj4k")
+SpinBox/icons/up_pressed = SubResource("AtlasTexture_ow4gi")
+SpinBox/icons/updown = SubResource("PlaceholderTexture2D_qrj4k")
+SpinBox/styles/down_background = SubResource("StyleBoxEmpty_huj65")
+SpinBox/styles/down_background_disabled = SubResource("StyleBoxEmpty_huj65")
+SpinBox/styles/down_background_hovered = SubResource("StyleBoxEmpty_huj65")
+SpinBox/styles/down_background_pressed = SubResource("StyleBoxEmpty_huj65")
 SpinBox/styles/up_background_hovered = SubResource("StyleBoxEmpty_ow4gi")
 SpinBox/styles/up_background_pressed = SubResource("StyleBoxEmpty_ow4gi")
 StartButton/base_type = &"Button"
@@ -944,17 +976,17 @@ UICrossButton/base_type = &"Button"
 UICrossButton/colors/font_color = Color(0.64705884, 0.6, 0.5372549, 1)
 UICrossButton/styles/hover = SubResource("StyleBoxTexture_4xcfq")
 UICrossButton/styles/normal = SubResource("StyleBoxTexture_4xcfq")
-UICrossButton/styles/pressed = SubResource("StyleBoxTexture_4xcfq")
+UICrossButton/styles/pressed = SubResource("StyleBoxTexture_vdjjc")
 UIMaxButton/base_type = &"Button"
 UIMaxButton/styles/hover = SubResource("StyleBoxTexture_vn2vi")
 UIMaxButton/styles/hover_pressed = SubResource("StyleBoxTexture_vn2vi")
 UIMaxButton/styles/normal = SubResource("StyleBoxTexture_vn2vi")
-UIMaxButton/styles/pressed = SubResource("StyleBoxTexture_vn2vi")
+UIMaxButton/styles/pressed = SubResource("StyleBoxTexture_fh2ee")
 UIMinButton/base_type = &"Button"
 UIMinButton/styles/hover = SubResource("StyleBoxTexture_g1l3k")
 UIMinButton/styles/hover_pressed = SubResource("StyleBoxTexture_g1l3k")
 UIMinButton/styles/normal = SubResource("StyleBoxTexture_g1l3k")
-UIMinButton/styles/pressed = SubResource("StyleBoxTexture_g1l3k")
+UIMinButton/styles/pressed = SubResource("StyleBoxTexture_livw8")
 VScrollBar/icons/decrement = SubResource("ImageTexture_4sip2")
 VScrollBar/icons/decrement_highlight = SubResource("ImageTexture_4sip2")
 VScrollBar/icons/decrement_pressed = SubResource("ImageTexture_4sip2")

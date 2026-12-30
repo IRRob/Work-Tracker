@@ -7,6 +7,7 @@ extends SpinBox
 func _ready() -> void:
 	
 	connect("value_changed", _update_label)
+
 	
 	# Hidden line edit attached to spinbox
 	var le = self.get_line_edit()
@@ -25,8 +26,8 @@ func _ready() -> void:
 	
 	# Remove caret
 	le.add_theme_constant_override("caret_width", 0)
-	
 
+	
 ## Change label text to match spinbox value
 func _update_label(val : float) -> void:
 	_label.text = str(int(val)).pad_zeros(2)

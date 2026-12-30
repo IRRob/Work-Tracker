@@ -1,67 +1,88 @@
 {
-	"Creation date": "2026-12-21",
-	"Creation time": "12:38:59",
-	"Notes": "I can actually use this now for development!!!!!! 😊\n\n ============FIXED==========\nCustom minimum size for TodoItems is not resizing correctly, Extra large items (eg. item 2) are getting capped at 50px which is the default I have set BUT the dynamic resizer should be adjusting to match contents and it is not.\n-- text_edit.size.y >= self.custom_minimum_size.y: -> will never be true what was I thinking, size.y is clamped to min size so it will never be > than\n\nIt also doesnt like resizing properly when copy-pasting more than 2 lines of text into it?\n\nChanged to \"\t\tself.custom_minimum_size.y = text_edit.size.y\n\" un update_vertical_size/ fized the problem with loading.\n\nNew problem... The notes section should be vscroll because I cant see any of this entry as its off tehpage..\n\nInfact, I cant see the todoitemseither? thats a scroll but seems to have stopped working.\n\n=========FIXED=========",
-	"Session duration": "00:00:47:12",
-	"Title": "Work Tracker, session 1",
+	"Creation date": "2026-12-30",
+	"Creation time": "13:19:08",
+	"Notes": "I can actually use this now for development!!!!!! 😊\n\n ============FIXED==========\nCustom minimum size for TodoItems is not resizing correctly, Extra large items (eg. item 2) are getting capped at 50px which is the default I have set BUT the dynamic resizer should be adjusting to match contents and it is not.\n-- text_edit.size.y >= self.custom_minimum_size.y: -> will never be true what was I thinking, size.y is clamped to min size so it will never be > than\n\nIt also doesnt like resizing properly when copy-pasting more than 2 lines of text into it?\n\nChanged to \"\t\tself.custom_minimum_size.y = text_edit.size.y\n\" un update_vertical_size/ fized the problem with loading.\n\nNew problem... The notes section should be vscroll because I cant see any of this entry as its off tehpage..\n\nInfact, I cant see the todoitemseither? thats a scroll but seems to have stopped working.\n\n=========FIXED=========\n\nStarting the reminder timer ans stopping it removes the ability to set time now -> fixed. I was never calling the stop function on timer end, added it.\n\nRewrote the etire reminder script to fix above problem. Also significanylt cleaner and more robust. idkwtf i was thinking the first time round because that shit was ass :)\n\nBig revelation in enabling \"UpdateOnTextChange\" in the spinboxes removing the need to do loads of extra shit to update the label to match, it just worls better now and in real time - which means it doesnt have to be set with a load of label changes in the timer anymore because each spinbox controls its own label via value_changed signal.\n\nSpinbox icons for changing reminder duration are using a different colour than the rest of the theme because the light default one contrasted too much against the darker background \n\nAdded flashing notification on timer end ",
+	"Session duration": "00:00:00:00",
+	"Title": "Work Tracker, session 2",
 	"Todo Items": [
 		{
-			"Complete": false,
-			"Completion time": "N/A",
+			"Complete": true,
+			"Completion time": "18:09:22",
 			"Content": "Fix the window so it can be dragged around. Add the window borders again? Or do custom implemention?",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 1210277739
 		},
 		{
-			"Complete": false,
-			"Completion time": "N/A",
+			"Complete": true,
+			"Completion time": "18:09:22",
 			"Content": "Fix countdown timer scroll icons and make sure they actually visually update when writing the number. They do on the backend but theres no feedback until you start timer.",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 631585571
 		},
 		{
-			"Complete": false,
-			"Completion time": "N/A",
+			"Complete": true,
+			"Completion time": "18:09:22",
 			"Content": "Button depression for min, max, close",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 1676913801
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Some kind of settings menu :(",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 383846007
 		},
 		{
 			"Complete": true,
-			"Completion time": "N/A",
+			"Completion time": "18:09:22",
 			"Content": "increase margins between todo items by a couple pixels",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 3666023706
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "sounds",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 399849778
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Option for continuing time after loading file",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 3253246137
 		},
 		{
 			"Complete": false,
 			"Completion time": "N/A",
 			"Content": "Add completion time/date to todo items",
-			"Creation time": "12:39:12",
+			"Creation time": "13:20:10",
 			"UID": 205255531
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Create save as function",
+			"Creation time": "13:20:52",
+			"UID": 1072989
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Fix load logic to verify format type, and not shit the bed when loading the wrong kind of json. Some kind of handligng to say wrong format loaded. Probably done by checking for WTv.x to verify its the correct format.",
+			"Creation time": "18:06:53",
+			"UID": 695725
+		},
+		{
+			"Complete": false,
+			"Completion time": "N/A",
+			"Content": "Fix TimerLogic to be similar to the new hottness that is the reminder logic",
+			"Creation time": "18:09:00",
+			"UID": 1087032
 		}
 	],
-	"UID": 5611717491087803120,
+	"UID": 889130918947645461,
 	"Version": "WTv0.5"
 }

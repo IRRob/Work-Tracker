@@ -118,8 +118,8 @@ func _update_seconds_minutes():
 		
 	get_elapsed_time()
 	_update_time_display()
-	
-	
+
+
 
 
 func _update_time_display() -> void:
@@ -128,10 +128,14 @@ func _update_time_display() -> void:
 	hour_counter.text   = str(elapsed_hours).pad_zeros(2)
 	day_counter.text    = str(elapsed_days).pad_zeros(2)
 
+
+
 func get_elapsed_time():
 	duration = str(str(elapsed_days).pad_zeros(2), ":", str(elapsed_hours).pad_zeros(2), ":",
 	str(elapsed_minutes).pad_zeros(2), ":", str(elapsed_seconds).pad_zeros(2))
-	
+
+
+
 func save_data() -> void:
 	print(duration)
 	Globals.active_session_manager._resource.duration = duration

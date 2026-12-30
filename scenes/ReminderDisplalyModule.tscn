@@ -1,33 +1,33 @@
 [gd_scene format=3 uid="uid://d2xpq74b8rtum"]
 
 [ext_resource type="PackedScene" uid="uid://j3ylo3bve8lr" path="res://scenes/TimeDisplayModule.tscn" id="1_pdtei"]
-[ext_resource type="Script" uid="uid://2upmblagy00" path="res://scripts/Classes/ReminderLogic.gd" id="2_oucpi"]
+[ext_resource type="Script" uid="uid://d4age80jpnuvn" path="res://scripts/Classes/ReminderLogic.gd" id="2_54etr"]
 [ext_resource type="Script" uid="uid://1crsfryf6imk" path="res://scripts/spin_box.gd" id="3_jkv7i"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_54etr"]
 
 [node name="ReminderDisplayModule" unique_id=180365747 instance=ExtResource("1_pdtei")]
-anchors_preset = 10
 
 [node name="TimerLogic" parent="." index="0" unique_id=956774923]
 ENABLED = false
 
-[node name="ReminderLogic" type="Node" parent="." index="1" unique_id=154716830 node_paths=PackedStringArray("day_label", "hour_label", "minute_label", "second_label", "day_spinbox", "hour_spinbox", "minute_spinbox", "second_spinbox", "start_button", "pause_button", "stop_button")]
-script = ExtResource("2_oucpi")
-day_label = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/DayDigitMargin/DayLabel")
-hour_label = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/HourDigitMargin/HourLabel")
-minute_label = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/MinuteDigitMargin/MinuteLabel")
-second_label = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin/SecondLabel")
-day_spinbox = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/DayDigitMargin/SpinBoxDay")
-hour_spinbox = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/HourDigitMargin/SpinBoxHour")
-minute_spinbox = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/MinuteDigitMargin/SpinBoxMinute")
-second_spinbox = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin/SpinBoxSecond")
+[node name="Timer" parent="TimerLogic" index="0" unique_id=580883838]
+ignore_time_scale = true
+
+[node name="ReminderLogic" type="Node" parent="." index="1" unique_id=154716830 node_paths=PackedStringArray("spin_box_day", "spin_box_hour", "spin_box_minute", "spin_box_second", "start_button", "pause_button", "stop_button", "reminder_timer")]
+script = ExtResource("2_54etr")
+spin_box_day = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/DayDigitMargin/SpinBoxDay")
+spin_box_hour = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/HourDigitMargin/SpinBoxHour")
+spin_box_minute = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/MinuteDigitMargin/SpinBoxMinute")
+spin_box_second = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin/SpinBoxSecond")
 start_button = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/LeftButton/AspectRatioContainer/StartButton")
 pause_button = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/MiddleButton/AspectRatioContainer/PauseButton")
 stop_button = NodePath("../MarginContainer/VBoxContainer/DisplayHbox/TripleButtonCluster/TBCHbox/RightButton/AspectRatioContainer/StopButton")
+reminder_timer = NodePath("SecondsTimer")
 metadata/_custom_type_script = "uid://2upmblagy00"
 
 [node name="SecondsTimer" type="Timer" parent="ReminderLogic" index="0" unique_id=1010197368]
+ignore_time_scale = true
 
 [node name="FramedLabel" parent="MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1165509646) index="0" unique_id=675608729]
 _text = "REMINDER"
@@ -37,6 +37,10 @@ theme_type_variation = &"ReminderLabel"
 
 [node name="SpinBoxDay" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/DayDigitMargin" parent_id_path=PackedInt32Array(1606182741) index="1" unique_id=315848370 node_paths=PackedStringArray("_label")]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-30, -4)
+offset_transform_visual_only = false
+update_on_text_changed = true
 script = ExtResource("3_jkv7i")
 _label = NodePath("../DayLabel")
 
@@ -45,6 +49,10 @@ theme_type_variation = &"ReminderLabel"
 
 [node name="SpinBoxHour" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/HourDigitMargin" parent_id_path=PackedInt32Array(918219877) index="1" unique_id=1518768609 node_paths=PackedStringArray("_label")]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-30, -4)
+offset_transform_visual_only = false
+update_on_text_changed = true
 script = ExtResource("3_jkv7i")
 _label = NodePath("../HourLabel")
 
@@ -53,14 +61,24 @@ theme_type_variation = &"ReminderLabel"
 
 [node name="SpinBoxMinute" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/MinuteDigitMargin" parent_id_path=PackedInt32Array(1241418916) index="1" unique_id=711764679 node_paths=PackedStringArray("_label")]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-30, -4)
+offset_transform_visual_only = false
+update_on_text_changed = true
 script = ExtResource("3_jkv7i")
 _label = NodePath("../MinuteLabel")
 
 [node name="SecondLabel" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin" parent_id_path=PackedInt32Array(665976011) index="0" unique_id=1129099109]
+focus_behavior_recursive = 1
+mouse_behavior_recursive = 1
 theme_type_variation = &"ReminderLabel"
 
 [node name="SpinBoxSecond" type="SpinBox" parent="MarginContainer/VBoxContainer/DisplayHbox/Background/TimeDisplayMargin/HBoxContainer/SecDigitMargin" parent_id_path=PackedInt32Array(665976011) index="1" unique_id=390211889 node_paths=PackedStringArray("_label")]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-30, -4)
+offset_transform_visual_only = false
+update_on_text_changed = true
 script = ExtResource("3_jkv7i")
 _label = NodePath("../SecondLabel")
 
